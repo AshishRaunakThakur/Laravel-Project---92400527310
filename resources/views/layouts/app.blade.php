@@ -7,12 +7,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="{{ asset('css/app.css') }}?v=20261026-redesign1" rel="stylesheet">
+    <link href="{{ asset('css/app.css') }}?v=20261205-hero360-v18" rel="stylesheet">
+    <link href="{{ asset('css/peacock-theme.css') }}?v=20261215-interactive-campus-v15" rel="stylesheet">
 </head>
 <body class="app-page">
 <div class="app-shell">
+    <div class="app-bg-ambient" aria-hidden="true">
+        <div class="lower-bg-grid"></div>
+        <div class="lower-orb lower-orb-one"></div>
+        <div class="lower-orb lower-orb-two"></div>
+        <div class="lower-orb lower-orb-four"></div>
+    </div>
     <aside class="sidebar {{ auth()->check() && auth()->user()->isAdmin() ? 'admin-sidebar' : '' }}" id="sidebar">
-        <a class="sidebar-brand-logo" href="{{ route('dashboard') }}" aria-label="CampusCare dashboard"><img src="{{ asset('images/marwadi-university-logo-naac.png') }}?v=1" alt="Marwadi University"></a>
+        <a class="sidebar-brand-logo" href="{{ route('home', ['entered' => 1]) }}" aria-label="Marwadi University home"><img src="{{ asset('images/marwadi-university-logo-naac.png') }}?v=1" alt="Marwadi University"></a>
         <div class="sidebar-brand-label">CAMPUS OPERATIONS</div>
         @auth
         <div class="nav-label">{{ auth()->user()->isAdmin() ? 'ADMINISTRATION' : (auth()->user()->isStaff() ? 'STAFF WORKSPACE' : 'CAMPUS PORTAL') }}</div>
@@ -34,7 +41,7 @@
         @endauth
     </aside>
     <main class="main-area">
-        <header class="topbar"><a class="topbar-logo" href="{{ route('dashboard') }}" aria-label="Marwadi University dashboard"><img src="{{ asset('images/marwadi-university-logo-naac.png') }}?v=1" alt="Marwadi University"></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><i class="bi bi-list"></i></button><div class="breadcrumb-text"><span class="breadcrumb-section">Campus operations</span><span class="breadcrumb-separator">/</span><span class="breadcrumb-current">@yield('crumb', 'Overview')</span></div><div class="top-actions"><span class="today-label"><i class="bi bi-calendar3"></i> {{ now()->format('D, M j') }}</span><form method="POST" action="{{ route('logout') }}" class="top-logout-form">@csrf<button class="top-signout" type="submit" aria-label="Sign out"><i class="bi bi-box-arrow-right"></i><span>Sign out</span></button></form><span class="top-avatar">CC</span></div></header>
+        <header class="topbar"><a class="topbar-logo" href="{{ route('home', ['entered' => 1]) }}" aria-label="Marwadi University home"><img src="{{ asset('images/marwadi-university-logo.png') }}?v=1" alt="Marwadi University"></a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><i class="bi bi-list"></i></button><div class="breadcrumb-text"><span class="breadcrumb-section">Campus operations</span><span class="breadcrumb-separator">/</span><span class="breadcrumb-current">@yield('crumb', 'Overview')</span></div><div class="top-actions"><span class="today-label"><i class="bi bi-calendar3"></i> {{ now()->format('D, M j') }}</span><form method="POST" action="{{ route('logout') }}" class="top-logout-form">@csrf<button class="top-signout" type="submit" aria-label="Sign out"><i class="bi bi-box-arrow-right"></i><span>Sign out</span></button></form><span class="top-avatar">CC</span></div></header>
         <section class="page-content">
             @if(session('success'))<div class="alert alert-success alert-dismissible fade show app-notice" role="status"><span class="notice-icon"><i class="bi bi-check-lg"></i></span><span>{{ session('success') }}</span><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Dismiss"></button></div>@endif
             @if($errors->any())<div class="alert alert-danger alert-dismissible fade show app-notice" role="alert"><span class="notice-icon"><i class="bi bi-exclamation-lg"></i></span><div><strong>Please review the form.</strong><ul class="mb-0 mt-2">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Dismiss"></button></div>@endif
@@ -43,6 +50,6 @@
         
     </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="{{ asset('js/app.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="{{ asset('js/app.js') }}?v=20261205-hero360-v18"></script><script type="module" src="{{ asset('js/campus-3d.js') }}?v=20261205-hero360-v18"></script>
 @stack('scripts')
 </body></html>

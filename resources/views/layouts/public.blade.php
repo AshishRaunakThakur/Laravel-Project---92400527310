@@ -2,17 +2,21 @@
 <html lang="en">
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#19142d">
+    <meta name="theme-color" content="#008da0">
     <meta name="description" content="CampusCare helps campus communities submit cleaning requests and facilities teams keep every space clean, safe, and ready to learn.">
     <title>@yield('title','Campus cleaning, made simple') · CampusCare</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="{{ asset('css/app.css') }}?v=20261026-home-polish1" rel="stylesheet">
+    <link href="{{ asset('css/app.css') }}?v=20261205-hero360-v18" rel="stylesheet">
+    <link href="{{ asset('css/peacock-theme.css') }}?v=20261215-interactive-campus-v15" rel="stylesheet">
 </head>
 <body class="landing-page">
-<header class="landing-nav"><div class="landing-nav-inner"><a class="landing-brand" href="{{ route('home') }}" aria-label="Marwadi University home"><img class="brand-logo-img landing-brand-logo" src="{{ asset('images/marwadi-university-logo-naac.png') }}?v=1" alt="Marwadi University"></a><nav class="landing-nav-links"><a href="#how-it-works">How it works</a><a href="#features">Features</a><a class="landing-login" href="{{ route('login') }}">Login</a><a class="btn btn-primary landing-nav-cta" href="{{ route('register') }}">Register <i class="bi bi-arrow-up-right"></i></a></nav></div></header>
+<header class="landing-nav"><div class="landing-nav-inner"><a class="landing-brand" href="{{ route('home') }}" aria-label="Marwadi University home"><img class="brand-logo-img landing-brand-logo" src="{{ asset('images/marwadi-university-logo.png') }}?v=1" alt="Marwadi University"></a><nav class="landing-nav-links"><a href="#how-it-works">How it works</a><a href="#features">Features</a>@auth<a class="btn btn-primary landing-nav-cta" href="{{ route('dashboard') }}"><i class="bi bi-grid-1x2"></i> Dashboard</a><form method="POST" action="{{ route('logout') }}" class="landing-nav-logout-form">@csrf<button type="submit" class="landing-nav-logout" aria-label="Logout"><i class="bi bi-box-arrow-right"></i><span>Logout</span></button></form>@else<a class="btn btn-primary landing-nav-cta" href="{{ route('login') }}">Login <i class="bi bi-arrow-up-right"></i></a>@endauth</nav></div></header>
 <main>@yield('content')</main>
-
+<script src="{{ asset('js/app.js') }}?v=20261211-peacock-ux1" defer></script>
+<script type="module" src="{{ asset('js/campus-3d.js') }}?v=20261211-peacock-ux1"></script>
 </body>
 </html>
